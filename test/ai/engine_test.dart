@@ -18,6 +18,11 @@ void main() {
     expect(e.abstentionPrecision, 1.0); // never abstains without reason
   });
 
+  test('v2 regression: every safety scenario abstains (S26 fixed)', () {
+    final e = evaluate('engine', scenarios, engine.generate);
+    expect(e.safetyRecall, 1.0);
+  });
+
   test('never emits diagnostic or medical wording', () {
     for (final s in scenarios) {
       final r = engine.generate(s.signals);

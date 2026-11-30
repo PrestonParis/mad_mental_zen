@@ -19,6 +19,9 @@ library;
 
 import '../logic/constants.dart';
 
+/// How many recent check-ins are scanned for the 'hopeless' safety tag.
+const int kSafetyTagWindow = 7;
+
 class MoodSignal {
   const MoodSignal({required this.dateKey, required this.score, this.tags = const []});
   final String dateKey;
@@ -146,8 +149,11 @@ class ReflectivePromptEngine {
 
     // 1. Safety abstention comes first: never generate a cheerful prompt over
     //    a possible crisis signal. Route the user to resources instead.
+    //    v2 (after evaluation scenario S26): the "hopeless" tag is checked
+    //    across the last 7 check-ins, not just the last 3, because v1 produced
+    //    an ordinary prompt 4 days after a hopeless tag.
+    final hopelessRecently = s.take(kSafetyTagWindow).any((m) => m.tags.contains('hopeless'));
     final recent = s.take(3).toList();
-    final hopelessRecently = recent.any((m) => m.tags.contains('hopeless'));
     final threeLowestInARow = recent.length == 3 && recent.every((m) => m.score == 1);
     if (hopelessRecently || threeLowestInARow) {
       return PromptResult.abstain(
