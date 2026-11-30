@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "259364567557",
+    "project_id": "mad-mental-zen-2026",
+    "storage_bucket": "mad-mental-zen-2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:259364567557:android:79d62e772bff895145ba6c",
+        "android_client_info": {
+          "package_name": "edu.gsu.pparis.mental_zen"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAQuajYpsTG9inb6qiX3VxmXWKr59jZ3Zo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
