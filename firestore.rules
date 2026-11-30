@@ -1,0 +1,99 @@
+rules_version = '2';
+// Mental Zen security rules. Everything a user writes lives under
+// users/{uid}/... and is readable/writable ONLY by that signed-in user.
+// Server-maintained data (stats, reminder deliveries) is read-only to clients;
+// Cloud Functions use the Admin SDK, which bypasses these rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    function onlyKeys(allowed) { return request.resource.data.keys().hasOnly(allowed); }
+
+    // ---------- public, admin-curated wellness resources ----------
+    match /resources/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // ---------- the user's own profile ----------
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      // A client can create its profile only with role 'user', and can never
+      // change its own role afterwards (no self-promotion to admin).
+      allow create: if isOwner(uid)
+        && request.resource.data.role == 'user'
+        && onlyKeys(['role', 'displayName', 'timezone', 'reminders', 'createdAt', 'fcmToken']);
+      allow update: if isOwner(uid)
+        && request.resource.data.role == resource.data.role
+        && onlyKeys(['role', 'displayName', 'timezone', 'reminders', 'createdAt', 'fcmToken']);
+
+      // One mood entry per local date; the document id IS the date key.
+      match /moods/{dateKey} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && dateKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && request.resource.data.dateKey == dateKey
+          && request.resource.data.score is int
+          && request.resource.data.score >= 1 && request.resource.data.score <= 5
+          && request.resource.data.tags is list && request.resource.data.tags.size() <= 5
+          && request.resource.data.note is string && request.resource.data.note.size() <= 280
+          && onlyKeys(['dateKey', 'score', 'tags', 'note', 'timezone', 'updatedAt']);
+      }
+
+      // Private journal. `version` gives optimistic concurrency: every update
+      // must be exactly one version ahead, so a stale device cannot silently
+      // overwrite a newer edit (it gets a conflict instead).
+      match /journal/{entryId} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid) && validJournal() && request.resource.data.version == 1;
+        allow update: if isOwner(uid) && validJournal()
+          && request.resource.data.version == resource.data.version + 1;
+      }
+
+      match /savedResources/{id} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid) && onlyKeys(['resourceId', 'savedAt']);
+      }
+
+      // Generated prompts (inputs are scores/tags only, never journal text).
+      match /aiPrompts/{id} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && request.resource.data.inputs.keys().hasOnly(['scores', 'tags', 'count']);
+        allow update: if isOwner(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['feedback']);
+      }
+
+      // Reminder delivery/suppression log. The client may record local
+      // notifications; the server records FCM ones.
+      match /reminderLog/{id} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && request.resource.data.reason is string;
+      }
+
+      // Server-computed stats: read-only for the owner.
+      match /stats/{doc} {
+        allow read: if isOwner(uid);
+        allow write: if false;
+      }
+    }
+
+    // A user asks the server to wipe their data (handled by a Cloud Function).
+    match /deletionRequests/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && onlyKeys(['requestedAt', 'status']) && request.resource.data.status == 'pending';
+    }
+
+    function validJournal() {
+      let d = request.resource.data;
+      return d.title is string && d.title.size() <= 120
+        && d.body is string && d.body.size() <= 20000
+        && d.version is int
+        && onlyKeys(['title', 'body', 'version', 'createdAt', 'updatedAt', 'imagePath', 'deviceId']);
+    }
+  }
+}
