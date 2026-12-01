@@ -14,7 +14,6 @@ class RemoteConfigService extends ChangeNotifier {
     'ai_prompts_enabled': true,
     'seasonal_theme': 'default', // 'default' | 'winter'
     'journal_photos_enabled': true,
-    'min_entries_for_ai': 5,
   };
 
   bool get aiPromptsEnabled => _rc?.getBool('ai_prompts_enabled') ?? true;

@@ -1,0 +1,25 @@
+{
+  "parameters": {
+    "ai_prompts_enabled": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "valueType": "BOOLEAN",
+      "description": "Show personalized reflection prompts (Featured AI Logic). false = fallback message."
+    },
+    "seasonal_theme": {
+      "defaultValue": {
+        "value": "default"
+      },
+      "valueType": "STRING",
+      "description": "default | winter"
+    },
+    "journal_photos_enabled": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "valueType": "BOOLEAN",
+      "description": "Show the journal photo button (needs Storage)."
+    }
+  }
+}
