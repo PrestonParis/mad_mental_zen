@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 
 echo "== flutter analyze"; flutter analyze
 echo "== Dart unit + widget tests"; flutter test
-echo "== AI evaluation report"; dart run tool/evaluate_ai.dart | head -12
+echo "== AI evaluation report"; dart run tool/evaluate_ai.dart | sed -n '1,12p'
 echo "== Security rules + server logic tests (emulators)"
 firebase emulators:exec --project demo-mental-zen-rules --only firestore,storage "npm --prefix functions run test:rules"
 
