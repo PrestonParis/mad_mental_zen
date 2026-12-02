@@ -7,7 +7,7 @@
 |---|---|
 | Team member | Preston Paris (solo), undergraduate track |
 | Topic | **Mental Zen: Mental Wellness Journal** |
-| GitHub repository | _add URL after pushing_ |
+| GitHub repository | _https://github.com/PrestonParis/mad_mental_zen_ |
 | Signed statement | See §7 |
 
 **Summary.** Mental Zen is a private Flutter and Firebase app where a student logs a daily mood in two taps, keeps a private journal, sees honest trends, finds sourced support resources, and gets gentle reminders that respect quiet hours. A rule-based reflective-prompt feature suggests something to write about from mood scores and tags only. It abstains when data is thin or a safety signal appears.
