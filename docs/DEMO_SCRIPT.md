@@ -24,7 +24,7 @@
 | 9:30–12:30 | **Firebase services tour** | Remote Config live toggle (`seasonal_theme` → `winter`, then `ai_prompts_enabled` → false). Analytics DebugView events. FCM: send a test message to topic `wellness_tips`, shown as an in-app banner and then a tapped deep link. Crashlytics: Settings → Send test crash, relaunch, open the console. Functions logs in the Emulator UI. | |
 | 12:30–16:30 | **MEN-U2 live** | See the MEN-U2 script below | **MEN-U2** |
 | 16:30–20:00 | **Code and testing** | UG-03 trace (ARCHITECTURE.md "Key user flow") through `mood_screen.dart`, `mood_repository.dart`, `firestore.rules` and `functions/index.js`, ending at the `StreamBuilder`. UG-05: run `scripts/run_all_tests.sh` and point at boundary tests (4 vs 5 entries, quiet hours at 22:00 and 07:00, score 0/6). | **UG-03**, **UG-05** |
-| 20:00–21:30 | **Responsible AI** | Open `AI_Usage_Log.md`: one suggestion accepted after verification and one rejected or changed (see the log's "rejected / changed" entries). | **UG-09** |
+| 20:00–21:30 | **Responsible AI** | Refer to the separately submitted AI-use disclosure: explain one suggestion accepted after verification and one rejected or changed. | **UG-09** |
 | 21:30–23:00 | **Reflection** | Verified claims, limitations (free plan, synthetic evaluation, no E2E encryption), next step (tune S28/S30 thresholds, deploy on Blaze). | |
 
 ## MEN-U1 script (core workflow)
@@ -59,4 +59,4 @@
 | MEN-U2 | Preston | slides 9–11, ~12:30 | AI_EVALUATION.md, `test/ai`, E05–E07 |
 | UG-03 | Preston | slide 12, ~16:30 | ARCHITECTURE.md trace |
 | UG-05 | Preston | slide 13, ~18:00 | test run output |
-| UG-09 | Preston | slide 14, ~20:00 | AI_Usage_Log.md |
+| UG-09 | Preston | slide 14, ~20:00 | Separate AI-use disclosure submitted directly to the instructor |

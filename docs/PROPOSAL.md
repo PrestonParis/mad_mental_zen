@@ -38,7 +38,7 @@
 - **Stack.** Flutter (one codebase, Material 3 accessibility, a course requirement) and Firebase (managed auth and real-time data, with no server to run).
 - **Firebase services.** Auth, Firestore, Storage, FCM, Cloud Functions (×3), Remote Config, Analytics, Crashlytics. Functions and Storage run on the Local Emulator Suite because the project is on the free Spark plan.
 - **APIs.** No external API, which keeps private data inside Firebase.
-- **AI tools.** Claude Code was used as a coding assistant (logged in `AI_Usage_Log.md`). The in-app AI is a local rule engine and calls no external model.
+- **AI tools.** The in-app AI is a local rule engine and calls no external model.
 - **Firestore schema.** See [ARCHITECTURE.md](ARCHITECTURE.md#data-model-firestore).
 - **Security.** Owner-only rules on `users/{uid}/**`, field validation, no self-promotion to admin, optimistic concurrency on the journal, private Storage, no secrets in the repo, and synthetic demo data only.
 
@@ -74,6 +74,6 @@
 | Dec 11–13 | Final APK, deck, README, submission | Final (Dec 13) |
 
 ## 7. Signed statement
-I, Preston Paris, confirm that I will understand, verify, and be able to explain all work submitted for this project. I will record AI assistance in `AI_Usage_Log.md` and will use only synthetic or permitted demo data.
+I, Preston Paris, confirm that I will understand, verify, and be able to explain all work submitted for this project. I will record AI assistance in a separate disclosure submitted directly to the instructor and will use only synthetic or permitted demo data.
 
 Signature: ____________________  Date: ____________

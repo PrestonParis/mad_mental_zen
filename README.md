@@ -100,11 +100,10 @@ scripts/run_all_tests.sh --e2e   # + end-to-end test on a booted emulator (stop 
 - [docs/AI_EVALUATION.md](docs/AI_EVALUATION.md): AI contract, metric, results, failure cases, v1 → v2 iteration
 - [docs/PROPOSAL.md](docs/PROPOSAL.md): proposal (submitted late)
 - [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md): 20–25 minute presentation plan with MEN-U1, MEN-U2 and UG question slots
-- [AI_Usage_Log.md](AI_Usage_Log.md): AI transparency log
 
 ## Ownership
 
-Solo project: every feature is owned by Preston Paris. See the commit history and [AI_Usage_Log.md](AI_Usage_Log.md) for how AI assistance was used.
+Solo project: every feature is owned by Preston Paris. See the commit history for the development record.
 
 ## Limitations
 - Cloud Functions and Storage are demonstrated on emulators, not in production (free plan).
