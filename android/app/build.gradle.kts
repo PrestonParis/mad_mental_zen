@@ -21,7 +21,7 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        // Stable course-project application ID; it matches the Firebase Android app.
         applicationId = "edu.gsu.pparis.mental_zen"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -37,8 +37,8 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // Course-distribution build: debug-key signing keeps the APK directly installable.
+            // A Play Store release would use a private upload key outside the repository.
             signingConfig = signingConfigs.getByName("debug")
         }
     }

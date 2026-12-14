@@ -4,7 +4,7 @@
 **Team:** Preston Paris (solo).
 **Stack:** Flutter 3.47 / Dart 3.13 · Firebase (Auth, Firestore, Storage, Cloud Functions, FCM, Remote Config, Analytics, Crashlytics).
 
-> 📦 **APK:** [`release/MentalZen.apk`](release/MentalZen.apk) · 🎞 **Demo video:** _add link_ · 📊 **Slides:** [`docs/MentalZen_Final.pptx`](docs/MentalZen_Final.pptx)
+> 📦 **APK:** [`release/MentalZen.apk`](release/MentalZen.apk) · 🎞 **Demo recording plan:** [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) · 📊 **Slides:** [`docs/MentalZen_Final.pptx`](docs/MentalZen_Final.pptx)
 
 ---
 
@@ -61,7 +61,7 @@ Must-Solve Challenge decision records are in [docs/DECISIONS.md](docs/DECISIONS.
 **Requirements:** Flutter 3.47+, Android SDK (compileSdk 37), Node 22+, Firebase CLI 15+, Java 17+.
 
 ```bash
-git clone <this repo> && cd mental_zen
+git clone https://github.com/PrestonParis/mad_mental_zen.git && cd mad_mental_zen
 flutter pub get
 (cd functions && npm install)
 
